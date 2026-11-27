@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klarifikasi & Permintaan Maaf Resmi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans untuk kesan modern, clean, & dewasa -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Transisi halus untuk tombol kabur */
+        #btn-marah {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Animasi melayang pelan untuk ikon */
+        @keyframes subtleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .animate-subtle-float {
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center p-4 sm:p-6 text-slate-800">
+
+    <!-- Kartu Utama (Permintaan Maaf) -->
+    <main id="apology-card"
+        class="bg-white rounded-3xl p-6 sm:p-9 max-w-md w-full shadow-xl shadow-slate-200/70 border border-slate-100 relative z-10 transition-all duration-300">
+
+        <!-- Header / Status Badge -->
+        <div class="flex items-center justify-between mb-6">
+            <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                Status: Lagi Salah
+            </span>
+            <span class="text-xs font-medium text-slate-400">Ref: #LupaPanggilSayang</span>
+        </div>
+
+        <!-- Visual Utama -->
+        <div class="flex items-center gap-4 mb-5">
+            <div
+                class="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-3xl shrink-0 animate-subtle-float">
+                <span id="mood-emoji">🙇‍♂️</span>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                    Oke, aku ngaku salah.
+                </h1>
+                <p class="text-sm text-slate-500 font-medium mt-0.5">
+                    Beneran gak ada pembelaan kali ini.
+                </p>
+            </div>
+        </div>
+
+        <!-- Isi Klarifikasi Santai & Jujur -->
+        <div
+            class="bg-slate-50 rounded-2xl p-4 sm:p-5 mb-5 border border-slate-200/70 text-slate-700 text-sm sm:text-[15px] leading-relaxed space-y-3">
+            <p>
+                Tadi otakku lagi nge-lag dikit makanya kelupaan manggil kamu <span
+                    class="font-bold text-rose-600">"Sayang"</span>. Padahal niatnya gak ada sama sekali buat cuek.
+            </p>
+            <p>
+                Maaf ya udah bikin mood kamu berantakan. Next time aku pastiin panggilan <span
+                    class="font-bold text-slate-900">"Sayang"</span>-nya aman terkendali, gak pake kelewat lagi.
+            </p>
+        </div>
+
+        <!-- Kotak Respons Lucu / Self-Aware -->
+        <div id="tease-box" class="min-h-[3rem] flex items-center justify-center mb-6">
+            <p id="tease-text"
+                class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 px-4 py-2.5 rounded-xl text-center w-full border border-slate-200/60 transition-all duration-200">
+                Gimana, udah mendingan belum bete-nya? 👀
+            </p>
+        </div>
+
+        <!-- Area Tombol Aksi -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 relative min-h-[52px]">
+            <!-- Tombol Maafin -->
+            <button id="btn-maaf" onclick="forgiveMe()"
+                class="w-full sm:flex-1 py-3.5 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-md shadow-slate-300 transform active:scale-95 transition-all duration-200 text-sm sm:text-base z-20 cursor-pointer">
+                Iya, dimaafin (Sayang)
+            </button>
+
+            <!-- Tombol Masih Marah (Menghindar) -->
+            <button id="btn-marah"
+                class="w-full sm:w-auto py-3.5 px-5 bg-white hover:bg-slate-50 text-slate-600 font-semibold rounded-xl border border-slate-200 shadow-sm text-sm z-30 cursor-pointer">
+                Masih bete 😒
+            </button>
+        </div>
+    </main>
+
+    <!-- Layar Konfirmasi Akhir (Setelah Dimaafkan) -->
+    <section id="celebration-card"
+        class="hidden bg-white rounded-3xl p-6 sm:p-9 max-w-md w-full shadow-xl shadow-slate-200/70 border border-slate-100 relative z-10 transform scale-95 opacity-0 transition-all duration-300">
+
+        <div class="flex items-center justify-between mb-6">
+            <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Status: Aman & Damai
+            </span>
+            <span class="text-xs font-medium text-slate-400">Case Closed ✅</span>
+        </div>
+
+        <div class="flex items-center gap-4 mb-5">
+            <div
+                class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl shrink-0">
+                🤝
+            </div>
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                    Nah gitu dong, Sayang.maafin aku yakkkk
+                </h2>
+                <p class="text-sm text-slate-500 font-medium mt-0.5">
+                    Makasih udah gak ngambek lagi hihi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Voucher Tebusan / Traktiran -->
+        <div
+            class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-2xl p-4 sm:p-5 mb-6 border border-rose-200/80 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+                <span
+                    class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-white px-2.5 py-0.5 rounded-md shadow-xs">
+                    Voucher permintaan maaf kepada ibu negara yang cantik,sholeh,paling shoft spoken hehehehe.......
+                </span>
+                <span class="text-lg">☕🍔</span>
+            </div>
+            <p class="text-slate-800 font-bold text-base mb-1">
+                Gratis 1x Traktiran Kopi / Jajan
+            </p>
+            <p class="text-slate-600 text-xs leading-relaxed">
+                saran aku mending langsung claim biar cantiknya makin puollllllll
+            </p>
+        </div>
+
+        <!-- Kirim Konfirmasi ke WhatsApp -->
+        <div class="space-y-3 mb-5">
+            <div>
+                <label for="wa-number" class="block text-xs font-semibold text-slate-500 mb-1.5">
+                    Chat ke wa aku aja sayang!!!!
+                </label>
+                <input type="tel" id="wa-number" placeholder="083164992351"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 bg-slate-50 text-slate-800">
+            </div>
+
+            <button onclick="sendWhatsApp()"
+                class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transform active:scale-95 transition-all cursor-pointer text-sm sm:text-base">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path
+                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                </svg>
+                <span>Klaim Traktiran & Kirim ke WA</span>
+            </button>
+        </div>
+
+        <div class="text-center">
+            <button onclick="resetPage()"
+                class="text-xs text-slate-400 hover:text-slate-600 underline font-medium cursor-pointer">
+                Reset halaman
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Daftar respons santai, kocak, & self-aware saat tombol "Masih bete" didekati/diklik
+        const teaseMessages = [
+            "Eits, tombol yang ini lagi maintenance 🚧",
+            "Yakin masih mau bete? Nanti cepet laper loh.",
+            "Oke salahku, tapi tombol ini emang sengaja dibikin susah diklik 😅",
+            "Udah dong, masa ngambeknya awet banget sih, Sayang.",
+            "Deal ya, abis ini aku beliin kopi atau makanan favorit kamu ☕",
+            "Pencet tombol yang hitam aja, yang ini udah expired.",
+            "Gak capek ngejar tombolnya? Mending langsung maafin aja 🤝",
+            "Janji deh gak bakal ke-skip lagi manggil 'Sayang'-nya 🤞"
+        ];
+
+        const moodEmojis = ["🙇‍♂️", "😅", "🙏", "☕", "🫠", "🤝", "👀"];
+
+        const btnMarah = document.getElementById('btn-marah');
+        const btnMaaf = document.getElementById('btn-maaf');
+        const teaseText = document.getElementById('tease-text');
+        const moodEmoji = document.getElementById('mood-emoji');
+        const apologyCard = document.getElementById('apology-card');
+        const celebrationCard = document.getElementById('celebration-card');
+
+        let dodgeCount = 0;
+        let maafScale = 1;
+
+        // Fungsi menggerakkan tombol "Masih bete" secara acak di dalam layar
+        function dodgeButton(e) {
+            if (e) e.preventDefault();
+
+            dodgeCount++;
+
+            // Update teks respons
+            const msgIndex = (dodgeCount - 1) % teaseMessages.length;
+            teaseText.textContent = teaseMessages[msgIndex];
+            teaseText.classList.remove('bg-slate-100', 'text-slate-600');
+            teaseText.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+
+            // Update emoji ekspresi
+            moodEmoji.textContent = moodEmojis[dodgeCount % moodEmojis.length];
+
+            // Sedikit perbesar tombol "Iya, dimaafin" biar makin gampang dipencet
+            if (maafScale < 1.25) {
+                maafScale += 0.04;
+                btnMaaf.style.transform = `scale(${maafScale})`;
+            }
+
+            // Pindahkan posisi tombol secara acak namun tetap aman di dalam layar
+            btnMarah.style.position = 'fixed';
+            btnMarah.style.width = 'auto';
+
+            const padding = 20;
+            const btnWidth = btnMarah.offsetWidth || 130;
+            const btnHeight = btnMarah.offsetHeight || 48;
+
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            btnMarah.style.left = `${randomX}px`;
+            btnMarah.style.top = `${randomY}px`;
+        }
+
+        // Event listener untuk Desktop & Mobile
+        btnMarah.addEventListener('mouseover', dodgeButton);
+        btnMarah.addEventListener('touchstart', dodgeButton, {passive: false});
+        btnMarah.addEventListener('click', dodgeButton);
+
+        // Fungsi ketika dimaafkan
+        function forgiveMe() {
+            btnMarah.style.display = 'none';
+
+            // Konfeti secukupnya (clean & elegan)
+            confetti({
+                particleCount: 70,
+                spread: 60,
+                origin: {y: 0.65},
+                colors: ['#0f172a', '#f43f5e', '#10b981', '#f59e0b']
+            });
+
+            // Transisi ganti kartu
+            apologyCard.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                apologyCard.classList.add('hidden');
+                celebrationCard.classList.remove('hidden');
+
+                setTimeout(() => {
+                    celebrationCard.classList.remove('opacity-0', 'scale-95');
+                    celebrationCard.classList.add('opacity-100', 'scale-100');
+                }, 40);
+            }, 250);
+        }
+
+        // Kirim konfirmasi & klaim traktiran via WhatsApp
+        function sendWhatsApp() {
+            const rawNumber = document.getElementById('wa-number').value.trim();
+            const message = encodeURIComponent("Iyaa iya deh aku maafin tapi mana minuman nya ☕😎");
+
+            let waUrl = `https://wa.me/?text=${message}`;
+
+            if (rawNumber) {
+                let cleanNumber = rawNumber.replace(/\D/g, '');
+                if (cleanNumber.startsWith('0')) {
+                    cleanNumber = '62' + cleanNumber.substring(1);
+                }
+                waUrl = `https://wa.me/${cleanNumber}?text=${message}`;
+            }
+
+            window.open(waUrl, '_blank');
+        }
+
+        // Reset halaman ke kondisi awal
+        function resetPage() {
+            dodgeCount = 0;
+            maafScale = 1;
+            btnMaaf.style.transform = 'scale(1)';
+            btnMarah.style.display = 'inline-block';
+            btnMarah.style.position = 'static';
+            btnMarah.style.width = '';
+
+            teaseText.textContent = "Gimana, udah mendingan belum bete-nya? 👀";
+            teaseText.classList.remove('bg-rose-50', 'text-rose-700', 'border-rose-200');
+            teaseText.classList.add('bg-slate-100', 'text-slate-600');
+            moodEmoji.textContent = "🙇‍♂️";
+
+            celebrationCard.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                celebrationCard.classList.add('hidden');
+                apologyCard.classList.remove('hidden');
+                setTimeout(() => {
+                    apologyCard.classList.remove('opacity-0', 'scale-95');
+                }, 40);
+            }, 250);
+        }
+    </script>
+</body>
+
+</html>
